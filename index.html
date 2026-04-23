@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ThreadTogether — Weaving Community, Reducing Waste</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5EFE0;
+    --warm-white: #FDFAF4;
+    --sage: #7A9E7E;
+    --deep-sage: #4A6B4E;
+    --terracotta: #C0714A;
+    --clay: #9B5A3A;
+    --charcoal: #2C2C2C;
+    --muted: #7A7268;
+    --gold: #C9A84C;
+    --pale-sage: #DCE8DC;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.2rem 5vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(253, 250, 244, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(122, 114, 104, 0.15);
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--deep-sage);
+    letter-spacing: -0.5px;
+  }
+  .logo span { color: var(--terracotta); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--terracotta); }
+
+  .nav-cta {
+    background: var(--terracotta);
+    color: white !important;
+    padding: 0.55rem 1.3rem;
+    border-radius: 2rem;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--clay) !important; color: white !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 5vw 4rem;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 60vw;
+    height: 60vw;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--pale-sage) 0%, transparent 70%);
+    z-index: 0;
+    animation: pulse 8s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.05); opacity: 1; }
+  }
+
+  .hero-text { position: relative; z-index: 1; }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--sage);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  .eyebrow::before {
+    content: '';
+    display: block;
+    width: 2rem;
+    height: 2px;
+    background: var(--sage);
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5.5vw, 5.5rem);
+    line-height: 1.05;
+    font-weight: 900;
+    color: var(--charcoal);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--terracotta);
+  }
+
+  .hero-desc {
+    font-size: 1.1rem;
+    line-height: 1.75;
+    color: var(--muted);
+    max-width: 48ch;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.45s ease both;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--deep-sage);
+    color: white;
+    padding: 0.9rem 2rem;
+    border-radius: 3rem;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    transition: all 0.25s;
+    box-shadow: 0 4px 20px rgba(74, 107, 78, 0.3);
+  }
+  .btn-primary:hover {
+    background: var(--sage);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(74, 107, 78, 0.4);
+  }
+
+  .btn-outline {
+    display: inline-block;
+    border: 2px solid var(--terracotta);
+    color: var(--terracotta);
+    padding: 0.85rem 2rem;
+    border-radius: 3rem;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.25s;
+  }
+  .btn-outline:hover {
+    background: var(--terracotta);
+    color: white;
+    transform: translateY(-2px);
+  }
+
+  /* Hero visual */
+  .hero-visual {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    animation: fadeIn 1s 0.4s ease both;
+  }
+
+  .stat-card {
+    background: white;
+    border-radius: 1.5rem;
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    box-shadow: 0 4px 30px rgba(44,44,44,0.06);
+    transition: transform 0.3s;
+    border: 1px solid rgba(122,114,104,0.08);
+  }
+  .stat-card:hover { transform: translateX(-6px); }
+
+  .stat-icon {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+  .icon-sage { background: var(--pale-sage); }
+  .icon-clay { background: #F5DDD2; }
+  .icon-gold { background: #F5EDD0; }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--charcoal);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-weight: 400;
+    margin-top: 0.2rem;
+  }
+
+  /* Thread decoration */
+  .thread-line {
+    position: absolute;
+    width: 3px;
+    background: linear-gradient(to bottom, transparent, var(--sage), transparent);
+    border-radius: 99px;
+    animation: drawLine 2s 0.5s ease both;
+    transform-origin: top;
+  }
+
+  @keyframes drawLine {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+  }
+
+  /* ── PROBLEM SECTION ── */
+  .problem {
+    background: var(--charcoal);
+    color: white;
+    padding: 7rem 5vw;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .problem::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 30rem;
+    color: rgba(255,255,255,0.03);
+    position: absolute;
+    top: -5rem;
+    left: -2rem;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 1.5rem;
+  }
+  .problem .section-label { color: var(--sage); }
+
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .problem-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3.5rem);
+    line-height: 1.15;
+    font-weight: 700;
+  }
+  .problem-heading em {
+    font-style: italic;
+    color: var(--terracotta);
+  }
+
+  .problem-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .problem-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    transition: all 0.3s;
+  }
+  .problem-card:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(122,158,126,0.4);
+    transform: translateX(6px);
+  }
+
+  .problem-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .problem-card-desc {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.6);
+    font-weight: 300;
+  }
+
+  /* ── SOLUTION / ABOUT ── */
+  .about {
+    padding: 8rem 5vw;
+    background: var(--cream);
+  }
+
+  .about-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .about-top {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    margin-bottom: 6rem;
+  }
+
+  .about .section-label { color: var(--terracotta); }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--charcoal);
+    margin-bottom: 1.2rem;
+  }
+
+  .about-desc {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--muted);
+    font-weight: 300;
+    margin-bottom: 1rem;
+  }
+
+  /* Textile visual made from CSS */
+  .weave-visual {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.5rem;
+    padding: 2rem;
+    background: white;
+    border-radius: 2rem;
+    box-shadow: 0 8px 50px rgba(44,44,44,0.08);
+  }
+
+  .weave-cell {
+    aspect-ratio: 1;
+    border-radius: 0.4rem;
+    animation: weaveIn 0.6s ease both;
+  }
+
+  @keyframes weaveIn {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  /* Pillars */
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .pillar {
+    background: white;
+    border-radius: 1.5rem;
+    padding: 2.5rem;
+    border: 1px solid rgba(122,114,104,0.1);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .pillar::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+    transition: height 0.3s;
+  }
+  .pillar.sage::before { background: var(--sage); }
+  .pillar.clay::before { background: var(--terracotta); }
+  .pillar.gold::before { background: var(--gold); }
+  .pillar:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(44,44,44,0.1); }
+  .pillar:hover::before { height: 8px; }
+
+  .pillar-icon {
+    font-size: 2.2rem;
+    margin-bottom: 1.2rem;
+    display: block;
+  }
+  .pillar h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    color: var(--charcoal);
+  }
+  .pillar p {
+    font-size: 0.92rem;
+    line-height: 1.75;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  /* ── HOW IT WORKS ── */
+  .how {
+    padding: 8rem 5vw;
+    background: var(--warm-white);
+  }
+
+  .how-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .how .section-label { color: var(--sage); }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-top: 4rem;
+    position: relative;
+  }
+
+  .steps::before {
+    content: '';
+    position: absolute;
+    top: 2.5rem;
+    left: 12%;
+    right: 12%;
+    height: 2px;
+    background: linear-gradient(to right, var(--sage), var(--terracotta), var(--gold), var(--sage));
+    z-index: 0;
+  }
+
+  .step {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  .step-num {
+    width: 5rem;
+    height: 5rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: white;
+    border: 4px solid var(--warm-white);
+    box-shadow: 0 4px 20px rgba(44,44,44,0.1);
+  }
+  .step:nth-child(1) .step-num { background: var(--sage); }
+  .step:nth-child(2) .step-num { background: var(--terracotta); }
+  .step:nth-child(3) .step-num { background: var(--gold); }
+  .step:nth-child(4) .step-num { background: var(--deep-sage); }
+
+  .step h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--charcoal);
+  }
+  .step p {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  /* ── PRODUCTS ── */
+  .products {
+    padding: 8rem 5vw;
+    background: var(--cream);
+  }
+
+  .products-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .products-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3.5rem;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+
+  .product-card {
+    background: white;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    border: 1px solid rgba(122,114,104,0.08);
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(44,44,44,0.1);
+  }
+
+  .product-img {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    transition: transform 0.3s;
+  }
+  .product-card:hover .product-img { transform: scale(1.08); }
+
+  .bg-sage { background: var(--pale-sage); }
+  .bg-clay { background: #F5DDD2; }
+  .bg-gold { background: #F5EDD0; }
+  .bg-muted { background: #EAE6E0; }
+
+  .product-info {
+    padding: 1.2rem 1.5rem;
+  }
+  .product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--charcoal);
+    margin-bottom: 0.3rem;
+  }
+  .product-desc {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .product-badge {
+    display: inline-block;
+    margin-top: 0.7rem;
+    background: var(--pale-sage);
+    color: var(--deep-sage);
+    font-size: 0.72rem;
+    font-weight: 500;
+    padding: 0.2rem 0.7rem;
+    border-radius: 1rem;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── IMPACT ── */
+  .impact {
+    padding: 8rem 5vw;
+    background: var(--deep-sage);
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .impact::after {
+    content: '';
+    position: absolute;
+    bottom: -5rem;
+    right: -5rem;
+    width: 30rem;
+    height: 30rem;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+    pointer-events: none;
+  }
+
+  .impact-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .impact .section-label { color: rgba(255,255,255,0.5); }
+
+  .impact-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-top: 4rem;
+  }
+
+  .impact-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .impact-num span { color: var(--terracotta); }
+  .impact-label {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.65);
+    font-weight: 300;
+  }
+
+  /* ── TEAM ── */
+  .team {
+    padding: 8rem 5vw;
+    background: var(--warm-white);
+    text-align: center;
+  }
+
+  .team-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .team .section-label { color: var(--terracotta); }
+
+  .team-grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-top: 3.5rem;
+  }
+
+  .team-card {
+    background: white;
+    border-radius: 1.5rem;
+    padding: 2rem 1.5rem;
+    min-width: 160px;
+    border: 1px solid rgba(122,114,104,0.08);
+    transition: all 0.3s;
+  }
+  .team-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 35px rgba(44,44,44,0.08);
+  }
+
+  .avatar {
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: white;
+    margin: 0 auto 1rem;
+  }
+
+  .av1 { background: linear-gradient(135deg, var(--sage), var(--deep-sage)); }
+  .av2 { background: linear-gradient(135deg, var(--terracotta), var(--clay)); }
+  .av3 { background: linear-gradient(135deg, var(--gold), #A07A2A); }
+  .av4 { background: linear-gradient(135deg, #7A8FA6, #4A6075); }
+  .av5 { background: linear-gradient(135deg, #A07AB0, #6A4A80); }
+
+  .team-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--charcoal);
+  }
+  .team-role {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 0.2rem;
+  }
+
+  /* ── JOIN ── */
+  .join {
+    padding: 8rem 5vw;
+    background: var(--cream);
+  }
+
+  .join-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .join h2 {
+    font-size: clamp(2.5rem, 4.5vw, 4rem);
+    margin-bottom: 1.5rem;
+  }
+  .join h2 em {
+    font-style: italic;
+    color: var(--terracotta);
+  }
+
+  .join-desc {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 60ch;
+    margin: 0 auto 3rem;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .join-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+    text-align: left;
+  }
+
+  .join-card {
+    background: white;
+    border-radius: 1.5rem;
+    padding: 2rem;
+    border: 2px solid transparent;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .join-card:hover {
+    border-color: var(--sage);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 35px rgba(44,44,44,0.08);
+  }
+
+  .join-card-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .join-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--charcoal);
+  }
+  .join-card p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal);
+    color: rgba(255,255,255,0.6);
+    padding: 3rem 5vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: white;
+  }
+  .footer-logo span { color: var(--terracotta); }
+
+  .footer-tagline {
+    font-size: 0.82rem;
+    margin-top: 0.3rem;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .footer-right {
+    font-size: 0.82rem;
+    text-align: right;
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 7rem; }
+    .hero-visual { display: none; }
+    .problem-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .about-top { grid-template-columns: 1fr; gap: 2.5rem; }
+    .pillars { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .steps::before { display: none; }
+    .product-grid { grid-template-columns: 1fr 1fr; }
+    .impact-grid { grid-template-columns: 1fr 1fr; }
+    .join-options { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Thread<span>Together</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#join" class="nav-cta">Join Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="eyebrow">Social Enterprise · Sustainable Fashion</div>
+    <h1>Weaving <em>Community</em>,<br>Reducing Waste</h1>
+    <p class="hero-desc">ThreadTogether brings elderly artisans and discarded textiles together — creating beautiful handmade products, meaningful connections, and a greener future for our community.</p>
+    <div class="hero-buttons">
+      <a href="#about" class="btn-primary">Discover Our Mission</a>
+      <a href="#products" class="btn-outline">See Our Creations</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="stat-card" style="animation: fadeUp 0.8s 0.5s ease both;">
+      <div class="stat-icon icon-sage">🧵</div>
+      <div>
+        <div class="stat-num">500kg</div>
+        <div class="stat-label">Textiles rescued annually</div>
+      </div>
+    </div>
+    <div class="stat-card" style="animation: fadeUp 0.8s 0.65s ease both;">
+      <div class="stat-icon icon-clay">👵</div>
+      <div>
+        <div class="stat-num">30+</div>
+        <div class="stat-label">Elderly artisans engaged</div>
+      </div>
+    </div>
+    <div class="stat-card" style="animation: fadeUp 0.8s 0.8s ease both;">
+      <div class="stat-icon icon-gold">🛍️</div>
+      <div>
+        <div class="stat-num">300+</div>
+        <div class="stat-label">Handmade products sold/year</div>
+      </div>
+    </div>
+    <div class="stat-card" style="animation: fadeUp 0.8s 0.95s ease both;">
+      <div class="stat-icon icon-sage">🎓</div>
+      <div>
+        <div class="stat-num">6+</div>
+        <div class="stat-label">Community workshops annually</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem">
+  <div class="section-label">The Challenge We're Solving</div>
+  <div class="problem-grid">
+    <div>
+      <h2 class="problem-heading">Two crises.<br>One <em>beautiful</em><br>solution.</h2>
+      <p style="color:rgba(255,255,255,0.5); margin-top:2rem; font-weight:300; line-height:1.8; font-size:0.95rem;">Millions of elderly people face loneliness and social exclusion while fast fashion buries our planet under mountains of discarded clothing. ThreadTogether addresses both at once.</p>
+    </div>
+    <div class="problem-cards">
+      <div class="problem-card">
+        <div class="problem-card-title">🧓 Elderly Isolation</div>
+        <div class="problem-card-desc">A large share of older adults across the EU experience loneliness, with low pensions and limited community spaces cutting them off from meaningful activity and connection.</div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-card-title">👗 Fast Fashion Waste</div>
+        <div class="problem-card-desc">The fashion industry generates enormous textile waste. Most discarded clothing still has life left — but ends up in landfills or incinerators instead of being reused.</div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-card-title">🧶 Vanishing Craftsmanship</div>
+        <div class="problem-card-desc">Traditional knitting, sewing and textile skills held by older generations are disappearing — along with the people who carry them — with no way to pass them on.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-top">
+      <div class="reveal">
+        <div class="section-label">Who We Are</div>
+        <h2>A community where every stitch tells a story</h2>
+        <p class="about-desc">ThreadTogether is a community-based social enterprise. We create a warm, welcoming workshop where elderly members can gather, use their textile skills, and transform donated clothing into new products — together.</p>
+        <p class="about-desc">Our participants aren't just crafters. They're teachers, creators, and the heartbeat of a circular textile economy that starts right here in our neighbourhood.</p>
+        <a href="#join" class="btn-primary" style="margin-top:1rem; display:inline-block;">Join the Movement</a>
+      </div>
+      <div class="weave-visual reveal reveal-delay-2">
+        <!-- Colourful woven grid -->
+        <script>
+          const colors = ['#7A9E7E','#C0714A','#C9A84C','#4A6B4E','#9B5A3A','#DCE8DC','#F5DDD2','#F5EDD0','#7A9E7E','#C0714A','#4A6B4E','#C9A84C','#9B5A3A','#7A9E7E','#C0714A','#DCE8DC','#C9A84C','#4A6B4E','#F5DDD2','#7A9E7E','#C0714A','#9B5A3A','#C9A84C','#7A9E7E','#4A6B4E'];
+          document.addEventListener('DOMContentLoaded', () => {
+            const grid = document.querySelector('.weave-visual');
+            colors.forEach((c, i) => {
+              const cell = document.createElement('div');
+              cell.className = 'weave-cell';
+              cell.style.background = c;
+              cell.style.animationDelay = (i * 0.04) + 's';
+              grid.appendChild(cell);
+            });
+          });
+        </script>
+      </div>
+    </div>
+
+    <!-- Pillars -->
+    <div class="pillars">
+      <div class="pillar sage reveal">
+        <span class="pillar-icon">💚</span>
+        <h3>Social Inclusion</h3>
+        <p>We offer a free, welcoming space for elderly community members to socialise weekly, feel valued, and build meaningful friendships through shared creative work.</p>
+      </div>
+      <div class="pillar clay reveal reveal-delay-1">
+        <span class="pillar-icon">♻️</span>
+        <h3>Circular Fashion</h3>
+        <p>Donated garments are transformed into entirely new handcrafted products — hats, bags, sweaters, socks — giving fabric a second life instead of a landfill fate.</p>
+      </div>
+      <div class="pillar gold reveal reveal-delay-2">
+        <span class="pillar-icon">🌱</span>
+        <h3>Skill & Income</h3>
+        <p>Participants earn a small supplemental income selling their creations, while passing traditional textile knowledge on to students, tourists, and curious neighbours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="how-inner">
+    <div class="section-label">The Process</div>
+    <h2 class="reveal">From discarded thread to<br>cherished creation</h2>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">1</div>
+        <h4>Collect</h4>
+        <p>Community members, donation centres and second-hand shops contribute used clothing and fabric.</p>
+      </div>
+      <div class="step reveal reveal-delay-1">
+        <div class="step-num">2</div>
+        <h4>Transform</h4>
+        <p>Elderly artisans sort, wash, unravel and prepare the material in weekly workshop sessions.</p>
+      </div>
+      <div class="step reveal reveal-delay-2">
+        <div class="step-num">3</div>
+        <h4>Create</h4>
+        <p>Skilled hands knit, sew and crochet the yarn and fabric into beautiful, one-of-a-kind products.</p>
+      </div>
+      <div class="step reveal reveal-delay-3">
+        <div class="step-num">4</div>
+        <h4>Share</h4>
+        <p>Products are sold locally and online; workshops educate the community on sustainable living.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="products-inner">
+    <div class="products-header reveal">
+      <div>
+        <div class="section-label" style="color:var(--terracotta);">Our Creations</div>
+        <h2>Handmade with love,<br>made from rescued threads</h2>
+      </div>
+      <p style="max-width:32ch; text-align:right; color:var(--muted); font-size:0.9rem; line-height:1.7; font-weight:300;">Every item is unique — crafted by our community, carrying the warmth of the hands that made it.</p>
+    </div>
+    <div class="product-grid">
+      <div class="product-card reveal">
+        <div class="product-img bg-sage">🧣</div>
+        <div class="product-info">
+          <div class="product-name">Upcycled Scarves</div>
+          <div class="product-desc">Soft, warm and one-of-a-kind. Knitted from rescued yarn in beautiful colour combinations.</div>
+          <div class="product-badge">♻️ Upcycled</div>
+        </div>
+      </div>
+      <div class="product-card reveal reveal-delay-1">
+        <div class="product-img bg-clay">👜</div>
+        <div class="product-info">
+          <div class="product-name">Tote Bags</div>
+          <div class="product-desc">Durable and stylish bags sewn from donated denim, cotton and linen fabrics.</div>
+          <div class="product-badge">♻️ Upcycled</div>
+        </div>
+      </div>
+      <div class="product-card reveal reveal-delay-2">
+        <div class="product-img bg-gold">🧢</div>
+        <div class="product-info">
+          <div class="product-name">Knitted Hats</div>
+          <div class="product-desc">Classic beanies and caps for all ages, made from unravelled woollen sweaters.</div>
+          <div class="product-badge">♻️ Upcycled</div>
+        </div>
+      </div>
+      <div class="product-card reveal reveal-delay-3">
+        <div class="product-img bg-muted">🧦</div>
+        <div class="product-info">
+          <div class="product-name">Socks & Gloves</div>
+          <div class="product-desc">Cosy handknitted accessories that make perfect thoughtful, sustainable gifts.</div>
+          <div class="product-badge">♻️ Upcycled</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="impact" id="impact">
+  <div class="impact-inner">
+    <div class="section-label">Our Goals</div>
+    <h2 style="color:white; max-width:24ch;" class="reveal">The change we're committed to creating</h2>
+    <div class="impact-grid">
+      <div class="reveal">
+        <div class="impact-num">30<span>+</span></div>
+        <div class="impact-label">Elderly members attending workshops every week</div>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <div class="impact-num">500<span>kg</span></div>
+        <div class="impact-label">Of used textiles collected and reused annually</div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="impact-num">300<span>+</span></div>
+        <div class="impact-label">Handcrafted products sold in the first year</div>
+      </div>
+      <div class="reveal reveal-delay-3">
+        <div class="impact-num">6<span>+</span></div>
+        <div class="impact-label">Community workshops for students & locals annually</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team">
+  <div class="team-inner">
+    <div class="section-label">The Founders</div>
+    <h2 class="reveal">The people behind the thread</h2>
+    <div class="team-grid">
+      <div class="team-card reveal">
+        <div class="avatar av1">M</div>
+        <div class="team-name">Md. Mahadi Rahaman Siam</div>
+        <div class="team-role">Co-Founder</div>
+      </div>
+      <div class="team-card reveal reveal-delay-1">
+        <div class="avatar av2">B</div>
+        <div class="team-name">Beatrise Cera</div>
+        <div class="team-role">Co-Founder</div>
+      </div>
+      <div class="team-card reveal reveal-delay-2">
+        <div class="avatar av3">A</div>
+        <div class="team-name">Adrians Rumjancevs</div>
+        <div class="team-role">Co-Founder</div>
+      </div>
+      <div class="team-card reveal reveal-delay-3">
+        <div class="avatar av4">R</div>
+        <div class="team-name">Raivis Babris</div>
+        <div class="team-role">Co-Founder</div>
+      </div>
+      <div class="team-card reveal">
+        <div class="avatar av5">V</div>
+        <div class="team-name">Veronika K.</div>
+        <div class="team-role">Co-Founder</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section class="join" id="join">
+  <div class="join-inner">
+    <div class="section-label" style="color:var(--sage); text-align:center; margin-bottom:1rem;">Get Involved</div>
+    <h2 class="reveal">Be part of something <em>beautiful</em></h2>
+    <p class="join-desc reveal">Whether you're an elderly artisan, a conscious consumer, a student, or a business — there's a thread here for you.</p>
+    <div class="join-options">
+      <div class="join-card reveal">
+        <div class="join-card-icon">🧶</div>
+        <h4>Participate</h4>
+        <p>Are you an elderly person who loves knitting or sewing? Join our weekly workshops — free, friendly, and fulfilling.</p>
+      </div>
+      <div class="join-card reveal reveal-delay-1">
+        <div class="join-card-icon">👕</div>
+        <h4>Donate Textiles</h4>
+        <p>Got old clothes gathering dust? Donate them to us instead of the bin. Your cast-offs become someone's creative materials.</p>
+      </div>
+      <div class="join-card reveal reveal-delay-2">
+        <div class="join-card-icon">🤝</div>
+        <h4>Partner With Us</h4>
+        <p>Universities, NGOs, municipalities and businesses — let's collaborate to multiply our social and environmental impact.</p>
+      </div>
+    </div>
+    <a href="mailto:hello@threadtogether.eu" class="btn-primary reveal" style="font-size:1rem; padding:1rem 2.5rem;">Get In Touch →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">Thread<span>Together</span></div>
+    <div class="footer-tagline">Weaving Community · Reducing Waste · Creating Connection</div>
+  </div>
+  <div class="footer-right">
+    <div>A Community-Based Social Enterprise</div>
+    <div style="margin-top:0.3rem; color:rgba(255,255,255,0.3);">Social Impact Report · 2026</div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => obs.observe(el));
+
+  // Smooth active nav
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--terracotta)' : '';
+    });
+  });
+</script>
+</body>
+</html>
